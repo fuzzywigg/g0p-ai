@@ -19,7 +19,7 @@ These headings are the ones on the public Aesop pages (Room / Itch / Turn / Craf
 ## Episode file
 
 ```
-episode: 0007
+episode: <new-storage-id>
 title: …
 ---
 
@@ -37,10 +37,15 @@ phase: room
 
 ## New fable
 
-1. Add `episodes/<id>-….txt` with seven sections labeled `phase: hook` … `phase: encore`.
-2. Add `js/fables/<id>.mjs` exporting `{ episode, title, imagery }` keyed by those phase ids. For `turn`, set `approach` and `breakthrough` walls (and `burst` copy for the smash frame). For `encore`, set `title` and `footer`.
-3. Point the player at that imagery (`FABLE_IMAGERY` in `index.html`, keep in sync) and embed the episode source.
-4. Geryon stays the crab. Browser `speechSynthesis` still speaks each caption on the same click.
+Use one storage id, <id>, for every file: a four-digit id such as 0008 or a provisional id such as p01. The <new-storage-id> in the example above is a placeholder. The menu shows a separate viewer number, which is the episode's rank after sorting the storage ids. See [README.md](README.md#now-playing). Only add hub-approved public episodes. Never publish episode 0005.
+
+1. Add episodes/<id>-….txt with seven sections labeled phase: hook … phase: encore. Set the file's episode: header to <id>.
+2. Add js/fables/<id>.mjs exporting { episode, title, imagery } keyed by those phase ids. For turn, set approach and breakthrough walls (and burst copy for the smash frame). For encore, set title and footer.
+3. Import that module in js/fables/bank.mjs and add it to FABLE_BANK under <id>. FABLE_IMAGERY in index.html is only the opening paint for 0006; selecting another episode loads its paint from FABLE_BANK.
+4. After hub approval, add an entry to HUB_APPROVED_PUBLIC_BANK in js/catalog.mjs with the same id, the title, source, script path, hubApproved: true, and public: true. The player fetches the script named by this entry.
+5. If the episode has recorded narration, add audio/<id>.mp3 and an entry keyed by <id> in audio/manifest.json, keeping the manifest in menu order. Follow an existing entry for src, title, leadCaptions, duration, phaseAt, and cues. List the episode in [README.md](README.md) and run npm test.
+
+Geryon stays the crab. After the first click, recorded narration plays from audio/manifest.json when the episode is listed there. Browser speechSynthesis is the fallback when there is no manifest entry, audio fails, or the listener is muted.
 
 Preview ASCII:
 
