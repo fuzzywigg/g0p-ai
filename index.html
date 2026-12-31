@@ -163,6 +163,11 @@
       left: calc(0.9rem + env(safe-area-inset-left));
       pointer-events: auto;
       max-width: min(22rem, calc(100vw - 2rem));
+      box-sizing: border-box;
+      max-height: 60vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
     }
     #catalog .catalog-label,
     #speech-controls .voice-label,
@@ -242,7 +247,7 @@
       #captions { min-height: 0; font-size: 0.78rem; }
       #catalog {
         max-width: calc(100vw - 8.75rem);
-        max-height: 18vh;
+        max-height: 30vh;
         overflow: auto;
       }
       #speech-controls { max-width: 7.25rem; }
@@ -257,7 +262,7 @@
     html[data-phone-stage="1"] #captions { min-height: 0; font-size: 0.78rem; }
     html[data-phone-stage="1"] #catalog {
       max-width: calc(100vw - 8.75rem);
-      max-height: 18vh;
+      max-height: 30vh;
       overflow: auto;
     }
     html[data-phone-stage="1"] #speech-controls { max-width: 7.25rem; }
